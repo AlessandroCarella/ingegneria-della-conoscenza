@@ -29,10 +29,10 @@ def getJsonList(fileName):
 
 def jsonsWithNeededFeaturesToCvs():
     StreamingHistoryToSpotifyTrackInfo = getJsonList(
-        'spotifyDataExtraction/StreamingHistoryToSpotifyTrackInfo.json')
+        'data/spotifyDataExtraction/StreamingHistoryToSpotifyTrackInfo.json')
 
     SpotifyTrackInfoToTrackStats = getJsonList(
-        'spotifyDataExtraction/SpotifyTrackInfoToTrackStats.json')
+        'data/spotifyDataExtraction/SpotifyTrackInfoToTrackStats.json')
 
     if (len(StreamingHistoryToSpotifyTrackInfo) == len(SpotifyTrackInfoToTrackStats)):
         outputData = []
@@ -64,10 +64,10 @@ def jsonsWithNeededFeaturesToCvs():
                 }
                 )
 
-        with open('spotifyDataExtraction/dataSet.json', 'w') as f:
+        with open('data/spotifyDataExtraction/dataSet.json', 'w') as f:
             json.dump(outputData, f)
 
-        with open('spotifyDataExtraction/dataSet.csv', 'w', newline='') as file:
+        with open('data/spotifyDataExtraction/dataSet.csv', 'w', newline='') as file:
             writer = csv.writer(file)
             writer.writerow(outputData[0].keys())
 

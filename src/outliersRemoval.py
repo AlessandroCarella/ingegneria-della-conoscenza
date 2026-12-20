@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 from sklearn.mixture import GaussianMixture
 
@@ -16,6 +18,6 @@ def softClusteringEMOutliersRemoval(dataSet):
 
     print('Removed ' +  str(len(outliers)) + ' outliers from dataset. Cleaned dataset size: ' + str(clean_data.shape))
 
-    dataSet.to_csv('cleanedDataSetSoftClusteringEM.csv', index=False)
+    dataSet.to_csv(os.path.join(os.path.dirname(__file__), '..', 'data', 'cleanedDataSetSoftClusteringEM.csv'), index=False)
 
     return clean_data

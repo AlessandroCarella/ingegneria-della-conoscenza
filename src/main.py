@@ -1,6 +1,3 @@
-from installPackages import installPackages
-#installPackages ()
-
 import os
 
 import pandas as pd
@@ -14,7 +11,7 @@ from verificationFeaturesImportance import (createXfeatureAndyTarget,
 
 
 # DATASET CLEANING
-fileName = os.path.join(os.path.dirname(__file__), "dataSet.csv")
+fileName = os.path.join(os.path.dirname(__file__), "..", "data", "dataSet.csv")
 dataSet = pd.read_csv(fileName).astype(int)
 differentialColumn = "songIsLiked"
 

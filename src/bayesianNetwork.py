@@ -1,3 +1,5 @@
+import os
+
 import matplotlib.pyplot as plt
 import networkx as nx
 
@@ -6,6 +8,8 @@ from pgmpy.models import BayesianNetwork
 
 from stampe import prGreen, prRed, prYellow
 from userInterface import querySystem, outputExplain
+
+K2_MODEL_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "k2_model.pkl")
 
 
 def modelCreation(dataSet, differentialColumn):
@@ -19,14 +23,14 @@ def modelCreation(dataSet, differentialColumn):
 
     import pickle
 
-    with open("k2_model.pkl", "wb") as file:
+    with open(K2_MODEL_PATH, "wb") as file:
         pickle.dump(k2_model, file)
 
     """
     # reading of the already generated model from file
     k2_model = 0
     import pickle
-    with open('k2_model.pkl', 'rb') as file:
+    with open(K2_MODEL_PATH, 'rb') as file:
         k2_model = pickle.load(file)
 
     return k2_model

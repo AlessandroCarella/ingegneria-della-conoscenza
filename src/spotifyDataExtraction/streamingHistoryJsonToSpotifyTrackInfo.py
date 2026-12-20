@@ -23,7 +23,7 @@ def getTrackUri(artist_name, track_name):
 
 
 def streamingHistoryJsonToSongUriAndMsPlayed():
-    with open(os.path.join(os.path.abspath("spotifyDataExtraction/trainDataSetCreation"), "StreamingHistory.json"), 'r', encoding="utf-8") as f:
+    with open("data/spotifyDataExtraction/StreamingHistory.json", 'r', encoding="utf-8") as f:
         data = json.load(f)
 
     for element in data:
@@ -38,7 +38,7 @@ def streamingHistoryJsonToSongUriAndMsPlayed():
         if requestNumber % 10 == 0:
             time.sleep(1.5)
 
-        with open('StreamingHistoryToSpotifyTrackInfo.json', 'w') as f:
+        with open('data/spotifyDataExtraction/StreamingHistoryToSpotifyTrackInfo.json', 'w') as f:
             json.dump(output, f)
 
         trackUri, trackDuration, trackIsexplicit, trackPopularity = getTrackUri(
@@ -65,5 +65,5 @@ def streamingHistoryJsonToSongUriAndMsPlayed():
         if trackUri == "":
             print("NON trovato URI")
 
-    with open('StreamingHistoryToSpotifyTrackInfo.json', 'w') as f:
+    with open('data/spotifyDataExtraction/StreamingHistoryToSpotifyTrackInfo.json', 'w') as f:
         json.dump(output, f)
